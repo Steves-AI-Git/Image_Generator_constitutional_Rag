@@ -1,0 +1,125 @@
+# Dataset configurations for image generation training
+# See: https://laion.ai, https://cocodataset.org, https://huggingface.co/datasets
+
+datasets:
+  # Base training - industry standard
+  laion400m:
+    source: huggingface
+    path: "laion/laion400m"
+    split: "train"
+    image_key: "url"
+    caption_key: "caption"
+    # LAION URLs require download; use laion/laion2B-en for HF-hosted
+    notes: "Filter NSFW, low quality. Prefer laion2B-en subset on HF."
+
+  laion2b_en:
+    source: huggingface
+    path: "laion/laion2B-en"
+    split: "train"
+    image_key: "url"
+    caption_key: "caption"
+    subset: 10000  # Use int for max_samples; null for full
+    notes: "URL column - enable url_download or use local parquet."
+
+  # Clean, high-quality
+  coco:
+    source: huggingface
+    path: "HuggingFaceM4/COCO"
+    split: "train"
+    image_key: "image"
+    caption_key: "sentences"
+    caption_aggregate: "first"
+    notes: "High-quality captions. Great for early training."
+
+  conceptual_captions:
+    source: huggingface
+    path: "conceptual-captions"
+    split: "train"
+    image_key: "image_url"
+    caption_key: "caption"
+    notes: "Google-curated, auto-generated captions. May need URL download."
+
+  # Style-specific
+  wikiart:
+    source: huggingface
+    path: "huggingartists/wiki-art"
+    split: "train"
+    image_key: "image"
+    caption_key: "artist"
+    caption_template: "{artist}, {style}, {genre}"
+    notes: "Paintings by style, artist, era."
+
+  danbooru:
+    source: huggingface
+    path: "Animadness/danbooru-smaller"
+    split: "train"
+    image_key: "image"
+    caption_key: "tags"
+    caption_aggregate: "join"
+    notes: "Anime/manga. Requires NSFW filtering."
+
+  # Evaluation & benchmarks
+  coco_eval:
+    source: huggingface
+    path: "HuggingFaceM4/COCO"
+    split: "validation"
+    image_key: "image"
+    caption_key: "sentences"
+    caption_aggregate: "first"
+
+  open_images:
+    source: huggingface
+    path: "detection-datasets/open-images-v7"
+    split: "train"
+    image_key: "image"
+    caption_key: "captions"
+    caption_aggregate: "first"
+    notes: "Millions of images, object labels. Google-curated."
+
+  imagenet:
+    source: huggingface
+    path: "ILSVRC/imagenet-1k"
+    split: "train"
+    image_key: "image"
+    caption_key: "label"
+    notes: "Labels only (no captions). Good for visual encoder pretraining."
+
+  # Hugging Face - ready-to-use (images embedded)
+  diffusiondb:
+    source: huggingface
+    path: "poloclub/diffusiondb"
+    split: "train"
+    image_key: "image"
+    caption_key: "prompt"
+    subset: 5000
+    notes: "2M synthetic prompts. Images embedded."
+
+  pokemon_captions:
+    source: huggingface
+    path: "lambdalabs/pokemon-blip-captions"
+    split: "train"
+    image_key: "image"
+    caption_key: "text"
+    notes: "Small, clean. Good for testing."
+
+  # Synthetic / custom - local format
+  synthetic:
+    source: local
+    path: "data/synthetic"
+    format: "pipeline"  # image.png | caption.txt or .json sidecar
+    notes: "Zero copyright. image_001.png + image_001.txt or captions.json"
+
+# Recommended stacks per use case
+recommended_stacks:
+  base_training:
+    - laion2b_en
+    - coco
+  style_control:
+    - wikiart
+    - synthetic
+  ip_safe:
+    - coco
+    - conceptual_captions
+    - synthetic
+  evaluation:
+    - coco_eval

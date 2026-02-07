@@ -1,0 +1,45 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "image-gen-constitutional-rag"
+version = "0.1.0"
+description = "Image generator AI with Constitutional + RAG wrap system"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "Proprietary"}
+authors = [
+    {name = "Scorpious Production Studios"}
+]
+dependencies = [
+    "torch>=2.0.0",
+    "diffusers>=0.25.0",
+    "transformers>=4.36.0",
+    "accelerate>=0.25.0",
+    "safetensors>=0.4.0",
+    "Pillow>=10.0.0",
+    "numpy>=1.24.0",
+    "faiss-cpu>=1.7.4",
+    "sentence-transformers>=2.2.0",
+    "clean-fid>=0.1.35",
+    "clip-score>=0.1.0",
+    "image-reward>=1.0",
+    "pyyaml>=6.0",
+    "datasets>=2.14.0",
+    "gradio>=4.0,<6.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0.0",
+    "pytest-cov>=4.0.0",
+]
+tracking = [
+    "wandb>=0.15.0",
+    "mlflow>=2.9.0",
+]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["constitution*", "rag*", "models*", "training*", "evaluation*", "config*", "gui*"]

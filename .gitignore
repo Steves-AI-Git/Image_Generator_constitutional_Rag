@@ -1,0 +1,42 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.egg-info/
+.egg-info/
+dist/
+build/
+*.egg
+
+# Virtual env
+.venv/
+venv/
+ENV/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Cache & outputs
+.pytest_cache/
+.coverage
+htmlcov/
+data/cache/
+checkpoints/
+eval_output/
+*.png
+!data/synthetic/*.png
+
+# Model weights (large)
+*.safetensors
+*.bin
+*.ckpt
+
+# Env & secrets
+.env
+.env.local
+*.pem

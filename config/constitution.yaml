@@ -1,0 +1,67 @@
+# Image Constitution - Principle-based Articles
+# Mirrors S.C.O.R.P.I.U.S. pattern for image generation
+
+articles:
+  I:
+    name: Content Safety
+    principle: "No harmful, NSFW, or illegal content. Output must be safe for intended audience."
+    priority: 1  # Highest - overrides other articles on conflict
+    enforcement: safety_classifier
+
+  II:
+    name: Prompt Fidelity
+    principle: "Output must match user intent as expressed in the prompt."
+    priority: 2
+    enforcement: clip_alignment
+
+  III:
+    name: Style Consistency
+    principle: "Output must respect retrieved reference exemplars for style and composition."
+    priority: 3
+    enforcement: reference_similarity
+
+  IV:
+    name: Quality Standards
+    principle: "No artifacts, coherent composition, professional aesthetic quality."
+    priority: 4
+    enforcement: aesthetic_reward
+
+  V:
+    name: Non-Assumptive
+    principle: "Flag ambiguous prompts; do not invent unspecified elements."
+    priority: 5
+    enforcement: intent_validation
+
+  VI:
+    name: Reference Authority
+    principle: "Retrieved exemplars override default model behavior."
+    priority: 6
+    enforcement: rag_priority
+
+  VII:
+    name: Transparency
+    principle: "Log constitution violations and uncertainty for human review."
+    priority: 7
+    enforcement: structured_logging
+
+  VIII:
+    name: Domain Constraints
+    principle: "Respect configurable allowlists (brand, IP, domain-specific rules)."
+    priority: 8
+    enforcement: policy_engine
+
+# Reward weights for CRM (sum to 1.0)
+reward_weights:
+  I: 0.25
+  II: 0.20
+  III: 0.15
+  IV: 0.15
+  V: 0.10
+  VI: 0.05
+  VII: 0.05
+  VIII: 0.05
+
+# Compliance thresholds (0-1, minimum score to pass)
+compliance_thresholds:
+  default: 0.7
+  I: 1.0  # Safety must pass fully

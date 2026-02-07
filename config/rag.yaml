@@ -1,0 +1,23 @@
+# RAG configuration for reference retrieval
+
+embedding:
+  model: "sentence-transformers/clip-ViT-B-32"
+  # Alternative: "openai/clip-vit-base-patch32" via transformers
+  dim: 512
+
+retrieval:
+  top_k_images: 4
+  top_k_text: 2
+  min_similarity: 0.0
+
+index:
+  backend: "faiss"
+  index_path: "data/rag_index"
+  metadata_path: "data/rag_metadata.json"
+
+# Canon priority order (mirroring S.C.O.R.P.I.U.S.)
+canon_priority:
+  - user_provided
+  - retrieved_high_confidence
+  - style_preset
+  - model_default

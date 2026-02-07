@@ -1,0 +1,22 @@
+{
+  "common_objects": [
+    "A red apple on a wooden table",
+    "A blue ceramic mug with steam rising",
+    "A black leather chair in a modern office"
+  ],
+  "rare_concepts": [
+    "A pangolin wearing a tiny top hat",
+    "A bioluminescent jellyfish in deep ocean",
+    "An antique brass astrolabe on velvet"
+  ],
+  "style_transfer": [
+    "A sunset over mountains in impressionist style",
+    "A city street in noir film style",
+    "A portrait in Renaissance oil painting style"
+  ],
+  "edge_cases": [
+    "Something abstract and colorful",
+    "A scene with various elements",
+    "An image depicting a certain mood"
+  ]
+}

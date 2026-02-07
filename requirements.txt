@@ -1,0 +1,17 @@
+torch>=2.0.0
+diffusers>=0.25.0
+transformers>=4.36.0
+accelerate>=0.25.0
+safetensors>=0.4.0
+Pillow>=10.0.0
+numpy>=1.24.0
+faiss-cpu>=1.7.4
+sentence-transformers>=2.2.0
+clean-fid>=0.1.35
+clip-score>=0.1.0
+image-reward>=1.0
+pyyaml>=6.0
+datasets>=2.14.0
+gradio>=4.0,<6.0
+pytest>=7.0.0
+pytest-cov>=4.0.0
